@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Projects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h2 {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px;
+            margin-top: 40px;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        label {
+            display: inline-block;
+            width: 120px;
+        }
+        input {
+            padding: 5px;
+            width: 150px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        #result {
+            display: none;
+        }
+        .grocery-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .grocery-list li {
+            padding: 10px;
+            background: #e9e9e9;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .grocery-list li button {
+            background-color: #f44336;
+            padding: 5px 10px;
+        }
+        hr {
+            margin: 40px 0;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== MINI PROJECT 1: Student Grade Calculator ==================== -->
+    <h2>Mini Project 1: Student Grade Calculator</h2>
+
+    <div class="input-group">
+        <label>Subject 1:</label>
+        <input type="number" id="sub1" min="0" max="100" placeholder="Marks">
+    </div>
+    <div class="input-group">
+        <label>Subject 2:</label>
+        <input type="number" id="sub2" min="0" max="100" placeholder="Marks">
+    </div>
+    <div class="input-group">
+        <label>Subject 3:</label>
+        <input type="number" id="sub3" min="0" max="100" placeholder="Marks">
+    </div>
+    <div class="input-group">
+        <label>Subject 4:</label>
+        <input type="number" id="sub4" min="0" max="100" placeholder="Marks">
+    </div>
+    <div class="input-group">
+        <label>Subject 5:</label>
+        <input type="number" id="sub5" min="0" max="100" placeholder="Marks">
+    </div>
+
+    <button onclick="calculateGrade()">Calculate Grade</button>
+
+    <div id="result"></div>
+
+    <script>
+        function calculateGrade() {
+            // Get marks from all subjects
+            let marks = [
+                Number(document.getElementById('sub1').value),
+                Number(document.getElementById('sub2').value),
+                Number(document.getElementById('sub3').value),
+                Number(document.getElementById('sub4').value),
+                Number(document.getElementById('sub5').value)
+            ];
+
+            // Calculate total
+            let total = marks.reduce((sum, mark) => sum + mark, 0);
+
+            // Calculate average
+            let average = total / marks.length;
+
+            // Determine grade
+            let grade;
+            if (average >= 90) {
+                grade = 'A';
+            } else if (average >= 75) {
+                grade = 'B';
+            } else if (average >= 50) {
+                grade = 'C';
+            } else {
+                grade = 'F';
+            }
+
+            // Display result
+            let resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3>Results:</h3>
+                <p><strong>Total Marks:</strong> ${total} / ${marks.length * 100}</p>
+                <p><strong>Average:</strong> ${average.toFixed(2)}%</p>
+                <p><strong>Grade:</strong> ${grade}</p>
+            `;
+        }
+
+        // ==================== MINI PROJECT 2: Grocery Shopping List ====================
+        let groceryItems = [];
+
+        function addItem() {
+            let itemInput = document.getElementById('groceryItem');
+            let item = itemInput.value.trim();
+
+            if (item === '') {
+                alert('Please enter an item name');
+                return;
+            }
+
+            groceryItems.push(item);
+            itemInput.value = '';
+            displayGroceryList();
+        }
+
+        function removeItem(itemName) {
+            groceryItems = groceryItems.filter(item => item !== itemName);
+            displayGroceryList();
+        }
+
+        function displayGroceryList() {
+            let listContainer = document.getElementById('groceryListDisplay');
+
+            if (groceryItems.length === 0) {
+                listContainer.innerHTML = '<p>Your grocery list is empty.</p>';
+                return;
+            }
+
+            let html = '<ul class="grocery-list">';
+            groceryItems.forEach(item => {
+                html += `<li>${item} <button onclick="removeItem('${item}')">Remove</button></li>`;
+            });
+            html += '</ul>';
+            listContainer.innerHTML = html;
+        }
+
+        // ==================== MINI PROJECT 3: Tip Calculator ====================
+        function calculateTip(bill, tipPercent) {
+            return (bill * tipPercent) / 100;
+        }
+
+        function calculateTotal(bill, tip) {
+            return bill + tip;
+        }
+
+        function calculateBill() {
+            let bill = Number(document.getElementById('billAmount').value);
+            let tipPercent = Number(document.getElementById('tipPercent').value);
+
+            if (bill <= 0) {
+                alert('Please enter a valid bill amount');
+                return;
+            }
+
+            let tipAmount = calculateTip(bill, tipPercent);
+            let totalAmount = calculateTotal(bill, tipAmount);
+
+            document.getElementById('tipResult').innerHTML = `
+                <p><strong>Bill Amount:</strong> $${bill.toFixed(2)}</p>
+                <p><strong>Tip (${tipPercent}%):</strong> $${tipAmount.toFixed(2)}</p>
+                <p><strong>Total Amount:</strong> $${totalAmount.toFixed(2)}</p>
+            `;
+        }
+
+        // ==================== MINI PROJECT 4: Basic To-Do List (Console Version) ====================
+        let todoTasks = [];
+
+        function addTask(taskName) {
+            if (!taskName || taskName.trim() === '') {
+                console.log('Please provide a task name');
+                return;
+            }
+            todoTasks.push(taskName.trim());
+            console.log(`Task "${taskName}" added successfully!`);
+            viewTasks();
+        }
+
+        function viewTasks() {
+            if (todoTasks.length === 0) {
+                console.log('No tasks in the list.');
+                return;
+            }
+            console.log('--- To-Do List ---');
+            todoTasks.forEach((task, index) => {
+                console.log(`${index}: ${task}`);
+            });
+            console.log('------------------');
+        }
+
+        function deleteTask(index) {
+            if (index < 0 || index >= todoTasks.length) {
+                console.log('Invalid index');
+                return;
+            }
+            let removed = todoTasks.splice(index, 1);
+            console.log(`Task "${removed[0]}" deleted!`);
+            viewTasks();
+        }
+
+        // UI wrapper for To-Do List
+        function addTaskUI() {
+            let taskInput = document.getElementById('todoTask');
+            addTask(taskInput.value);
+            taskInput.value = '';
+            displayTodoList();
+        }
+
+        function deleteTaskUI(index) {
+            deleteTask(index);
+            displayTodoList();
+        }
+
+        function displayTodoList() {
+            let container = document.getElementById('todoListDisplay');
+            if (todoTasks.length === 0) {
+                container.innerHTML = '<p>No tasks yet. Open console (F12) to see console logs.</p>';
+                return;
+            }
+            let html = '<ul class="grocery-list">';
+            todoTasks.forEach((task, index) => {
+                html += `<li><span>${index}: ${task}</span> <button onclick="deleteTaskUI(${index})">Delete</button></li>`;
+            });
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+
+        // ==================== MINI PROJECT 5: Bill Splitting Calculator ====================
+        function splitBill() {
+            let totalBill = Number(document.getElementById('splitBillAmount').value);
+            let numPeople = Number(document.getElementById('numPeople').value);
+            let tipPercent = Number(document.getElementById('splitTipPercent').value);
+
+            if (totalBill <= 0) {
+                alert('Please enter a valid bill amount');
+                return;
+            }
+            if (numPeople <= 0) {
+                alert('Please enter at least 1 person');
+                return;
+            }
+
+            let tipAmount = (totalBill * tipPercent) / 100;
+            let totalWithTip = totalBill + tipAmount;
+            let perPerson = totalWithTip / numPeople;
+
+            document.getElementById('splitResult').innerHTML = `
+                <p><strong>Bill Amount:</strong> $${totalBill.toFixed(2)}</p>
+                <p><strong>Tip (${tipPercent}%):</strong> $${tipAmount.toFixed(2)}</p>
+                <p><strong>Total with Tip:</strong> $${totalWithTip.toFixed(2)}</p>
+                <p><strong>Number of People:</strong> ${numPeople}</p>
+                <p><strong>Each Person Pays:</strong> $${perPerson.toFixed(2)}</p>
+            `;
+        }
+
+        // ==================== MINI PROJECT 6: Shopping Cart System ====================
+        let cart = [];
+
+        function addToCart() {
+            let itemName = document.getElementById('cartItemName').value.trim();
+            let itemPrice = Number(document.getElementById('cartItemPrice').value);
+            let itemQty = Number(document.getElementById('cartItemQty').value);
+
+            if (itemName === '') {
+                alert('Please enter item name');
+                return;
+            }
+            if (itemPrice <= 0) {
+                alert('Please enter a valid price');
+                return;
+            }
+            if (itemQty <= 0) {
+                itemQty = 1;
+            }
+
+            cart.push({ name: itemName, price: itemPrice, quantity: itemQty });
+            document.getElementById('cartItemName').value = '';
+            document.getElementById('cartItemPrice').value = '';
+            document.getElementById('cartItemQty').value = '1';
+            displayCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            displayCart();
+        }
+
+        function displayCart() {
+            let container = document.getElementById('cartDisplay');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+
+            let html = '<table style="width:100%; border-collapse: collapse;">';
+            html += '<tr style="background:#4CAF50; color:white;"><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr>';
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                let subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `<tr style="border-bottom:1px solid #ddd;">
+                    <td>${item.name}</td>
+                    <td>$${item.price.toFixed(2)}</td>
+                    <td>${item.quantity}</td>
+                    <td>$${subtotal.toFixed(2)}</td>
+                    <td><button onclick="removeFromCart(${index})" style="background:#f44336;padding:5px;">X</button></td>
+                </tr>`;
+            });
+
+            html += `<tr style="font-weight:bold; background:#f0f0f0;">
+                <td colspan="3">Total</td>
+                <td colspan="2">$${total.toFixed(2)}</td>
+            </tr>`;
+            html += '</table>';
+            container.innerHTML = html;
+        }
+    </script>
+
+    <hr>
+
+    <!-- ==================== MINI PROJECT 2: Grocery Shopping List ==================== -->
+    <h2>Mini Project 2: Grocery Shopping List</h2>
+
+    <div class="input-group">
+        <label>Item Name:</label>
+        <input type="text" id="groceryItem" placeholder="Enter item">
+        <button onclick="addItem()">Add Item</button>
+    </div>
+
+    <div id="groceryListDisplay" class="result">
+        <p>Your grocery list is empty.</p>
+    </div>
+
+    <hr>
+
+    <!-- ==================== MINI PROJECT 3: Tip Calculator ==================== -->
+    <h2>Mini Project 3: Tip Calculator</h2>
+
+    <div class="input-group">
+        <label>Bill Amount:</label>
+        <input type="number" id="billAmount" min="0" placeholder="$0.00">
+    </div>
+    <div class="input-group">
+        <label>Tip Percentage:</label>
+        <input type="number" id="tipPercent" min="0" max="100" value="15" placeholder="%">
+    </div>
+
+    <button onclick="calculateBill()">Calculate Tip</button>
+
+    <div id="tipResult" class="result"></div>
+
+    <hr>
+
+    <!-- ==================== MINI PROJECT 4: Basic To-Do List ==================== -->
+    <h2>Mini Project 4: Basic To-Do List (Console Version)</h2>
+    <p><em>Note: Open browser console (F12) to see console.log outputs</em></p>
+
+    <div class="input-group">
+        <label>Task Name:</label>
+        <input type="text" id="todoTask" placeholder="Enter task">
+        <button onclick="addTaskUI()">Add Task</button>
+    </div>
+
+    <div id="todoListDisplay" class="result">
+        <p>No tasks yet. Open console (F12) to see console logs.</p>
+    </div>
+
+    <hr>
+
+    <!-- ==================== MINI PROJECT 5: Bill Splitting Calculator ==================== -->
+    <h2>Mini Project 5: Bill Splitting Calculator</h2>
+
+    <div class="input-group">
+        <label>Total Bill:</label>
+        <input type="number" id="splitBillAmount" min="0" placeholder="$0.00">
+    </div>
+    <div class="input-group">
+        <label>Number of People:</label>
+        <input type="number" id="numPeople" min="1" value="2" placeholder="2">
+    </div>
+    <div class="input-group">
+        <label>Tip Percentage:</label>
+        <input type="number" id="splitTipPercent" min="0" max="100" value="15" placeholder="%">
+    </div>
+
+    <button onclick="splitBill()">Split Bill</button>
+
+    <div id="splitResult" class="result"></div>
+
+    <hr>
+
+    <!-- ==================== MINI PROJECT 6: Shopping Cart System ==================== -->
+    <h2>Mini Project 6: Shopping Cart System</h2>
+
+    <div class="input-group">
+        <label>Item Name:</label>
+        <input type="text" id="cartItemName" placeholder="Product name">
+    </div>
+    <div class="input-group">
+        <label>Price ($):</label>
+        <input type="number" id="cartItemPrice" min="0" step="0.01" placeholder="0.00">
+    </div>
+    <div class="input-group">
+        <label>Quantity:</label>
+        <input type="number" id="cartItemQty" min="1" value="1" placeholder="1">
+    </div>
+
+    <button onclick="addToCart()">Add to Cart</button>
+
+    <div id="cartDisplay" class="result">
+        <p>Your cart is empty.</p>
+    </div>
+
+</body>
+</html>
